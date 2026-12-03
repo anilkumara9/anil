@@ -10,7 +10,7 @@ export interface WorkProject {
   role: string;
   type: 'flagship' | 'research' | 'hackathon';
   year: '2026' | '2025' | '2024';
-  category?: 'desktop' | 'web' | 'research';
+  category?: 'desktop' | 'ui' | 'web' | 'research';
   featured: boolean;
   badge: string;
   accentBadge?: boolean;
@@ -198,6 +198,44 @@ export const WORK_PROJECTS: WorkProject[] = [
     links: [
       { label: "Internship Proof (Drive)", url: "https://drive.google.com/file/d/1tlyNOtx1AanaKCU8CnGBHQ1FcdxqhHyt/view?usp=sharing", primary: true },
       { label: "CampusPe", url: "https://campuspe.com", primary: false }
+    ]
+  },
+  {
+    id: "sociallite",
+    category: "ui",
+    title: "SocialLite (Best UI I have built): Feed-Free Social App Experience",
+    shortTitle: "SocialLite",
+    period: "2026",
+    role: "UI/UX & Frontend Engineer",
+    type: "flagship",
+    year: "2026",
+    featured: true,
+    badge: "Astro · Tailwind · Best UI",
+    accentBadge: true,
+    tagline: "(Best UI I have built) · Switch off Reels, Shorts & endless feeds in one tap · Dark/Light Pill UI",
+    description: "Designed and engineered the flagship marketing & interactive product showcase for SocialLite — a digital wellbeing app that lets users keep messaging and social connections while switching off Reels, Shorts, and algorithmic feeds in one tap. Features a floating 3D pill header, seamless dark/light mode, interactive feed-toggle visuals, and a Freedom-style bold wordmark footer.",
+    lldType: "FRONTEND ARCHITECTURE / UI ENGINEERING",
+    lldMetric: "Astro SSG · Zero-Bloat Interactive UI",
+    lldStorage: "Client Theme State (sessionStorage)",
+    lldPattern: "Islands Architecture + Glassmorphic 3D Pill Nav",
+    lldFlow: ["Floating 3D Pill Header", "Hero Interactive Showcase", "Dark/Light Theme Engine", "Research Quote Marquee", "Responsive Wordmark Footer"],
+    bulletPoints: [
+      "Crafted my best UI to date: floating 3D pill navigation bar on scroll, crisp typography, and seamless dark/light mode transitions",
+      "Built with Astro and Tailwind CSS for instant static page loads, zero unnecessary JS overhead, and responsive mobile/desktop parity",
+      "Interactive product storytelling highlighting one-tap feed blocking across Reels, Shorts, and algorithmic timelines while preserving DMs"
+    ],
+    deepDive: {
+      problem: "Digital wellbeing tools often look dated or clinical, failing to communicate the calm, modern clarity of taking back control from short-form algorithmic feeds.",
+      architecture: "Built on Astro with Tailwind CSS and lightweight vanilla TypeScript islands. Implements a custom floating 3D pill header (`header-pill-base`), session-persisted dark/light theming without FOUC, smooth scroll choreography, and a bold full-bleed wordmark footer.",
+      keyOutcomes: [
+        "Delivered a polished, high-craft UI with responsive desktop pill navigation, mobile drawer, and dual dark/light themes.",
+        "Achieved near-instant load performance via Astro static generation and optimized SVG/image assets.",
+        "Shipped live on Netlify with clean semantic HTML and accessible keyboard/focus states."
+      ]
+    },
+    stack: ["Astro", "Tailwind CSS", "TypeScript", "Responsive UI", "Dark/Light Theme", "Netlify"],
+    links: [
+      { label: "Live Site", url: "https://socialliteapp.netlify.app/", primary: true }
     ]
   },
   {
@@ -538,6 +576,7 @@ function getProjectPreview(project: WorkProject) {
     shiftsense: '/previews/shiftsense.png',
     openusage: '/previews/openusage.png',
     campuspe: '/previews/campuspe.png',
+    sociallite: '/previews/sociallite.png',
     omnirecon: '/previews/omnirecon.png',
     spora: '/previews/spora.png',
     scbi: '/previews/scbi.png',
@@ -569,6 +608,10 @@ export default function AkoderWork({ onSelectProject }: AkoderWorkProps) {
     p => p.id === 'diskpilot' || p.id === 'shiftsense' || p.id === 'openusage' || p.id === 'invisly' || p.category === 'desktop'
   );
 
+  const uiProjects = WORK_PROJECTS.filter(
+    p => p.category === 'ui'
+  );
+
   const sections: { id: string; label: string; projects: WorkProject[] }[] = [
     {
       id: 'work-desktop',
@@ -576,10 +619,15 @@ export default function AkoderWork({ onSelectProject }: AkoderWorkProps) {
       projects: desktopProjects
     },
     {
+      id: 'work-ui',
+      label: 'UI',
+      projects: uiProjects
+    },
+    {
       id: 'work-2026',
       label: '2026',
       projects: WORK_PROJECTS.filter(
-        p => p.year === '2026' && p.category !== 'desktop'
+        p => p.year === '2026' && p.category !== 'desktop' && p.category !== 'ui'
       )
     },
     {
@@ -666,6 +714,13 @@ export default function AkoderWork({ onSelectProject }: AkoderWorkProps) {
                                 (most complex I have built from scratch)
                               </span>
                               <span>{project.tagline.replace('(Most complex I have built from scratch)', '')}</span>
+                            </>
+                          ) : project.tagline?.includes('(Best UI I have built)') ? (
+                            <>
+                              <span className="text-[#38bdf8] font-medium select-none">
+                                (best UI I have built)
+                              </span>
+                              <span>{project.tagline.replace('(Best UI I have built)', '')}</span>
                             </>
                           ) : (
                             project.tagline || project.description

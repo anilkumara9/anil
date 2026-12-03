@@ -72,6 +72,12 @@ export default function CommandPalette({
       url: 'https://github.com/anilkumara9/shiftsense/releases' 
     },
     { 
+      id: 'sociallite', 
+      title: 'SocialLite (Best UI I have built): Feed-Free Social App UI', 
+      icon: Terminal, 
+      url: 'https://socialliteapp.netlify.app/' 
+    },
+    { 
       id: 'resume', 
       title: 'View Resume (PDF)', 
       icon: FileText, 
