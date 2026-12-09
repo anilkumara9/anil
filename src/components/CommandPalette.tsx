@@ -78,6 +78,12 @@ export default function CommandPalette({
       url: 'https://socialliteapp.netlify.app/' 
     },
     { 
+      id: 'immunitoai', 
+      title: 'Antibody Triage Ranker: Sequence-Only Developability CLI (65 Tests)', 
+      icon: Terminal, 
+      url: 'https://github.com/anilkumara9/immunitoai-triage-ranker' 
+    },
+    { 
       id: 'resume', 
       title: 'View Resume (PDF)', 
       icon: FileText, 

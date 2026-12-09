@@ -239,6 +239,51 @@ export const WORK_PROJECTS: WorkProject[] = [
     ]
   },
   {
+    id: "immunitoai",
+    category: "research",
+    title: "Antibody Triage Ranker: Sequence-Only Developability CLI",
+    shortTitle: "ImmunitoAI Triage",
+    period: "Dec 2026",
+    role: "Creator & ML Systems Engineer",
+    type: "research",
+    year: "2026",
+    featured: true,
+    badge: "triage 3.1.0 · 65 Tests",
+    accentBadge: true,
+    tagline: "Sequence-Only Antibody Developability Ranker · Pareto Fronts & Jain Benchmarks · 65 Tests",
+    description: "A zero-dependency Python CLI (triage 3.1.0) that ranks antibody candidates by developability from heavy/light FASTA sequences only. Cuts variable domains at FR4 (0-residue error on 20 KEGG chains), locates CDR-H3 in 137/137 Jain antibodies, scores 8 developability axes including IMGT germline humanness and DeepSP SAP_pos_CDR HIC risk, and ranks via Pareto fronts with Jain-calibrated hard flags.",
+    lldType: "BIOINFORMATICS CLI / PARETO RANKER",
+    lldMetric: "137/137 CDR-H3 · 65 Tests Passing",
+    lldStorage: "FASTA / CSV / JSON / Markdown Cards",
+    lldPattern: "8-Axis Scoring + 3-Axis Pareto Front + Hard Flags",
+    lldFlow: [
+      "FASTA Heavy/Light Parser",
+      "FR4 Variable Domain Cut & CDR-H3 Finder",
+      "8 Developability Axes (IMGT + DeepSP)",
+      "3-Axis Pareto Front Sorter",
+      "Jain-Calibrated Hard Flags & Triage Cards"
+    ],
+    bulletPoints: [
+      "Zero-dependency Python stdlib ranker core with 5 CLI subcommands (rank, benchmark, feedback, cards, targets) and 65 passing unit tests",
+      "Exact variable domain cutting at framework 4 (20/20 KEGG chains, 0-residue error) and CDR-H3 extraction across 137/137 Jain antibodies (validated with ANARCII)",
+      "Benchmarked honestly against Jain 2017 (137) and held-out Jain 2024 (43): DeepSP SAP_pos_CDR achieves HIC AUC 0.706 / 0.745 (rho 0.560 / 0.649), while empirically ruling out ESM-2 PLL & naive totals"
+    ],
+    deepDive: {
+      problem: "Antibody discovery platforms generate 1,000–10,000 candidate designs per target, while wet-lab expression and testing take 1–8 weeks. Teams need a transparent, sequence-only coarse triage filter to decide which designs to make first without black-box scores silently dropping viable candidates.",
+      architecture: "Built in Python 3.10+ with a pure standard-library ranker core (`src/cli.py`), `config.json`-driven thresholds calibrated against Jain 137 percentiles, 129 IMGT human germline V genes for humanness scoring, and an optional `scipy` benchmarking suite evaluating Spearman correlation, oriented AUC, and bootstrap confidence intervals.",
+      keyOutcomes: [
+        "Achieved 137/137 CDR-H3 detection on Jain 2017 and 20/20 exact FR4 variable domain cuts on KEGG therapeutic examples.",
+        "Validated DeepSP SAP_pos_CDR as a dedicated HIC risk axis (AUC 0.706 on Jain 137, 0.745 on held-out Jain 2024) without polluting the total score.",
+        "Delivered full reproducibility with 65 passing tests, an 8-sheet Excel benchmark workbook, system design diagrams, and a blind lab-outcome feedback evaluator."
+      ]
+    },
+    stack: ["Python 3.10+", "Bioinformatics", "Pareto Ranking", "scipy", "ANARCII", "DeepSP", "ESM-2", "CLI"],
+    links: [
+      { label: "GitHub Repository", url: "https://github.com/anilkumara9/immunitoai-triage-ranker", primary: true },
+      { label: "System Design", url: "https://github.com/anilkumara9/immunitoai-triage-ranker/blob/main/docs/SYSTEM_DESIGN.md", primary: false }
+    ]
+  },
+  {
     id: "omnirecon",
     category: "web",
     title: "OmniRecon: Full-Spectrum Web Recon for Coding Agents",
@@ -433,82 +478,6 @@ export const WORK_PROJECTS: WorkProject[] = [
     ]
   },
   {
-    id: "polo",
-    category: "web",
-    title: "Polo (Vibe-Coding): AI Web App Generator",
-    shortTitle: "Polo",
-    period: "Jan – Mar 2025",
-    role: "Full-Stack AI Builder",
-    type: "flagship",
-    year: "2025",
-    featured: false,
-    badge: "Open Source",
-    accentBadge: false,
-    tagline: "Natural Language to Full-Stack Web App Generator",
-    description: "Generates multi-file production web applications from natural language prompts using LLM APIs, Next.js, and automated component sandboxing.",
-    lldType: "CODE SYNTHESIS / VIRTUAL FS",
-    lldMetric: "Multi-File Virtual Sandboxing",
-    lldStorage: "In-Memory AST / File Tree",
-    lldPattern: "Streaming Hierarchical Code Gen",
-    lldFlow: ["Natural Language Prompt", "LLM Code Orchestrator", "Virtual File Tree", "Dependency Sandbox", "Interactive Live Preview"],
-    bulletPoints: [
-      "Generates complete multi-file full-stack web applications from natural language prompts",
-      "Interactive live web app preview and real-time code inspection",
-      "Open-source repository available on GitHub"
-    ],
-    deepDive: {
-      problem: "Developers spend excessive hours configuring boilerplate, routing, and wiring standard components when prototyping new software ideas.",
-      architecture: "Full-stack application utilizing Next.js, React, and streaming LLM APIs. Parses structured code blocks into a client-side virtual file tree, dynamically resolves dependencies, and mounts sandboxed live previews.",
-      keyOutcomes: [
-        "Enabled rapid vibe-coding prototyping from plain-English descriptions.",
-        "Synthesizes clean, modular multi-component React applications with live rendering.",
-        "Open-sourced on GitHub with turn-key setup."
-      ]
-    },
-    stack: ["Next.js", "React", "LLM APIs", "Code Synthesis", "Virtual File System", "TypeScript"],
-    links: [
-      { label: "GitHub Repository", url: "https://github.com/anilkumara9/vibe", primary: true }
-    ]
-  },
-  {
-    id: "latable",
-    category: "research",
-    title: "LaTable: Generative Foundation Models for Tabular Data",
-    shortTitle: "LaTable",
-    period: "2025 – Present",
-    role: "Independent AI Researcher",
-    type: "research",
-    year: "2025",
-    featured: false,
-    badge: "Still working",
-    accentBadge: false,
-    tagline: "Generative Foundation Models for Tabular Data · Still working",
-    description: "Researched diffusion-transformer generation of tabular datasets; analyzed LLM metadata encoding, mixed-type modeling, and equivariance; benchmarked against CTGAN and TabDDPM.",
-    lldType: "DIFFUSION-TRANSFORMER MODEL",
-    lldMetric: "Permutation-Equivariant Diffusion",
-    lldStorage: "PyTorch Mixed Heterogeneous Tensors",
-    lldPattern: "Conditioned Denoising Scheduler",
-    lldFlow: ["Heterogeneous Table", "LLM Metadata Encoder", "Diffusion Transformer", "Denoising Scheduler", "Synthetic Table"],
-    bulletPoints: [
-      "Researched diffusion-transformer generation of tabular datasets",
-      "Analyzed LLM metadata encoding, mixed-type modeling, and equivariance",
-      "Empirically benchmarked against CTGAN and TabDDPM baselines"
-    ],
-    deepDive: {
-      problem: "Generating realistic, privacy-compliant synthetic tabular datasets with complex heterogeneous categorical and numerical dependencies remains challenging for traditional GAN architectures.",
-      architecture: "Investigated diffusion-transformer architectures for tabular modalities, integrating LLM metadata embeddings to capture relational field priors and enforce permutation equivariance.",
-      keyOutcomes: [
-        "Developed diffusion formulations for mixed continuous and discrete tabular distributions.",
-        "Evaluated fidelity and privacy preservation metrics against CTGAN and TabDDPM.",
-        "Explored LLM contextual encoders for zero-shot column relationship mapping."
-      ]
-    },
-    stack: ["Diffusion Transformers", "Tabular Models", "PyTorch", "CTGAN", "TabDDPM"],
-    links: [
-      { label: "Research Deep-Dive", url: "#research", primary: true }
-    ]
-  },
-  {
     id: "hackathon",
     category: "research",
     title: "AI Interview Platform (REVA Hackathon Winner)",
@@ -577,13 +546,12 @@ function getProjectPreview(project: WorkProject) {
     openusage: '/previews/openusage.png',
     campuspe: '/previews/campuspe.png',
     sociallite: '/previews/sociallite.png',
+    immunitoai: '/previews/immunitoai.png',
     omnirecon: '/previews/omnirecon.png',
     spora: '/previews/spora.png',
     scbi: '/previews/scbi.png',
     invisly: '/previews/invisly.png',
     're-id': '/previews/re-id.png',
-    polo: '/previews/polo.png',
-    latable: '/previews/latable.png',
   };
 
   const imageSrc = previewMap[project.id] || '/previews/shiftsense.png';

@@ -152,20 +152,6 @@ const InteractiveTimeline: React.FC = () => {
       linkText: 'Live Site'
     },
     {
-      id: '6',
-      date: 'Jan – Mar 2025',
-      title: 'Polo (Vibe-Coding): AI Web App Generator',
-      organization: 'Generative AI Platform',
-      description: 'Generates full production web apps from natural language prompts using LLM APIs.',
-      type: 'project',
-      details: [
-        'Automated multi-file web app code synthesis using Next.js, React, and LLM APIs',
-        'Open-source repository available on GitHub'
-      ],
-      link: 'https://github.com/anilkumara9/vibe',
-      linkText: 'GitHub'
-    },
-    {
       id: '7',
       date: 'Aug – Sep 2024',
       title: 'REVA University Hackathon (2nd Prize Winner)',
