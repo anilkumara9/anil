@@ -662,7 +662,7 @@ export const RESUME_STACK: SkillCategory[] = [
   }
 ];
 
-const RESUME_DRIVE_URL = "https://drive.google.com/file/d/1C_JAbG5rhGSdrsy8sGT8kT9f5FdH0qU2/view?usp=sharing";
+const RESUME_DRIVE_URL = "https://drive.google.com/file/d/1TsNSjszZHkBGP8y2DfKCPLC5ND_M30wg/view?usp=sharing";
 
 export default function AkoderSkills() {
   // Initially only '01' (Language) is open on mount/refresh

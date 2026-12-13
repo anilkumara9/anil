@@ -240,7 +240,7 @@ export default function App() {
           if (el) el.scrollIntoView({ behavior: 'smooth' });
         }}
         paperUrl="https://openreview.net/pdf?id=QGcF4561UP"
-        resumeUrl="https://drive.google.com/file/d/1C_JAbG5rhGSdrsy8sGT8kT9f5FdH0qU2/view?usp=sharing"
+        resumeUrl="https://drive.google.com/file/d/1TsNSjszZHkBGP8y2DfKCPLC5ND_M30wg/view?usp=sharing"
       />
 
       {/* Project Case Study Modal (Sleek Pitch Black Minimalist Dialog matching Reference) */}

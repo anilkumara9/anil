@@ -36,7 +36,7 @@ export default function CommandPalette({
   isOpen,
   onClose,
   onNavigate,
-  resumeUrl = "https://drive.google.com/file/d/1C_JAbG5rhGSdrsy8sGT8kT9f5FdH0qU2/view?usp=sharing"
+  resumeUrl = "https://drive.google.com/file/d/1TsNSjszZHkBGP8y2DfKCPLC5ND_M30wg/view?usp=sharing"
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
