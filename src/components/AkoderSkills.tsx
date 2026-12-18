@@ -34,6 +34,13 @@ const TechIcons = {
       <path d="M16 8a5.5 5.5 0 100 8" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round"/>
     </svg>
   ),
+  rust: (
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0" fill="none">
+      <circle cx="12" cy="12" r="8.5" stroke="#F97316" strokeWidth="1.8" strokeDasharray="3 1.5"/>
+      <circle cx="12" cy="12" r="4.5" stroke="#FB923C" strokeWidth="1.5"/>
+      <path d="M10 14.5V9.5h2.5a1.5 1.5 0 010 3H10m2.2 0l1.8 2" stroke="#F4F4F5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  ),
   typescript: (
     <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0" fill="none">
       <rect width="24" height="24" rx="4.5" fill="#3178C6" />
@@ -523,19 +530,108 @@ const TechIcons = {
 export const RESUME_STACK: SkillCategory[] = [
   {
     num: "01",
-    category: "Language",
+    category: "Languages",
     skills: [
+      { name: "Python", icon: TechIcons.python },
+      { name: "Rust", icon: TechIcons.rust },
       { name: "TypeScript", icon: TechIcons.typescript },
       { name: "JavaScript", icon: TechIcons.javascript },
-      { name: "Python", icon: TechIcons.python },
       { name: "Java", icon: TechIcons.java },
       { name: "C", icon: TechIcons.c },
-      { name: "Go (Basic)", icon: TechIcons.golang },
       { name: "SQL", icon: TechIcons.sql }
     ]
   },
   {
     num: "02",
+    category: "AI & LLM Systems",
+    skills: [
+      { name: "Generative AI & LLMs", icon: TechIcons.claude },
+      { name: "AI Agents & Tool Calling", icon: TechIcons.agents },
+      { name: "RAG & Embeddings", icon: TechIcons.rag },
+      { name: "Vector Databases (HNSW)", icon: TechIcons.dbmsInternals },
+      { name: "Prompt Engineering", icon: TechIcons.aisdk },
+      { name: "LLM Evaluation", icon: TechIcons.tdd },
+      { name: "AI Guardrails", icon: TechIcons.security },
+      { name: "MCP", icon: TechIcons.mcp },
+      { name: "LangChain", icon: TechIcons.langchain },
+      { name: "AI SDK", icon: TechIcons.aisdk },
+      { name: "Cursor", icon: TechIcons.cursor }
+    ]
+  },
+  {
+    num: "03",
+    category: "Machine Learning & NLP",
+    skills: [
+      { name: "PyTorch", icon: TechIcons.pytorch },
+      { name: "Deep Learning", icon: TechIcons.pytorch },
+      { name: "Transformers", icon: TechIcons.huggingface },
+      { name: "Natural Language Processing (NLP)", icon: TechIcons.huggingface },
+      { name: "Scikit-learn", icon: TechIcons.scikit },
+      { name: "Pandas", icon: TechIcons.pandas },
+      { name: "NumPy", icon: TechIcons.numpy },
+      { name: "XGBoost", icon: TechIcons.xgboost }
+    ]
+  },
+  {
+    num: "04",
+    category: "Systems & Backend",
+    skills: [
+      { name: "System Design", icon: TechIcons.networking },
+      { name: "Database Internals (MVCC & WAL)", icon: TechIcons.dbmsInternals },
+      { name: "Tokio & Axum", icon: TechIcons.rust },
+      { name: "Node.js", icon: TechIcons.nodejs },
+      { name: "REST APIs", icon: TechIcons.rest },
+      { name: "FastAPI", icon: TechIcons.fastapi },
+      { name: "Express.js", icon: TechIcons.express },
+      { name: "tRPC", icon: TechIcons.trpc },
+      { name: "Prisma", icon: TechIcons.prisma },
+      { name: "GraphQL", icon: TechIcons.graphql },
+      { name: "WebSockets", icon: TechIcons.websockets }
+    ]
+  },
+  {
+    num: "05",
+    category: "Frontend & Desktop",
+    skills: [
+      { name: "React", icon: TechIcons.react },
+      { name: "Next.js", icon: TechIcons.nextjs },
+      { name: "Tailwind CSS", icon: TechIcons.tailwind },
+      { name: "shadcn/ui", icon: TechIcons.shadcn },
+      { name: "TanStack", icon: TechIcons.tanstack },
+      { name: "Vite", icon: TechIcons.vite },
+      { name: "Framer Motion", icon: TechIcons.framer }
+    ]
+  },
+  {
+    num: "06",
+    category: "Testing & CI/CD",
+    skills: [
+      { name: "Pytest", icon: TechIcons.pytest },
+      { name: "Vitest", icon: TechIcons.vitest },
+      { name: "Playwright", icon: TechIcons.playwright },
+      { name: "Unit & Integration Testing", icon: TechIcons.tdd },
+      { name: "TDD", icon: TechIcons.tdd },
+      { name: "GitHub Actions (CI/CD)", icon: TechIcons.git },
+      { name: "Git & GitHub", icon: TechIcons.git }
+    ]
+  },
+  {
+    num: "07",
+    category: "Cloud, Databases & Linux",
+    skills: [
+      { name: "PostgreSQL", icon: TechIcons.postgresql },
+      { name: "Redis", icon: TechIcons.redis },
+      { name: "MongoDB", icon: TechIcons.mongodb },
+      { name: "MySQL & SQLite", icon: TechIcons.mysql },
+      { name: "Docker", icon: TechIcons.docker },
+      { name: "Linux", icon: TechIcons.linux },
+      { name: "AWS", icon: TechIcons.aws },
+      { name: "GCP", icon: TechIcons.gcp },
+      { name: "Kubernetes", icon: TechIcons.kubernetes }
+    ]
+  },
+  {
+    num: "08",
     category: "Data Structures & Algorithms",
     skills: [
       { name: "Dynamic Programming", icon: TechIcons.dp },
@@ -554,100 +650,19 @@ export const RESUME_STACK: SkillCategory[] = [
     ]
   },
   {
-    num: "03",
-    category: "Operating Systems",
+    num: "09",
+    category: "CS, OS & Networking",
     skills: [
-      { name: "Linux", icon: TechIcons.linux },
-      { name: "Process Scheduling", icon: TechIcons.scheduling },
-      { name: "Multithreading", icon: TechIcons.multithreading },
-      { name: "Concurrency", icon: TechIcons.multithreading },
-      { name: "Mutex & Semaphores", icon: TechIcons.syncLocks },
-      { name: "Virtual Memory", icon: TechIcons.virtualMemory },
-      { name: "Paging & TLB", icon: TechIcons.virtualMemory },
+      { name: "OOP & DBMS", icon: TechIcons.dbmsInternals },
+      { name: "Operating Systems", icon: TechIcons.osKernel },
+      { name: "Computer Networks", icon: TechIcons.networking },
+      { name: "TCP/IP & Socket Programming", icon: TechIcons.networking },
+      { name: "Multithreading & Concurrency", icon: TechIcons.multithreading },
+      { name: "Virtual Memory & Paging", icon: TechIcons.virtualMemory },
       { name: "File Systems", icon: TechIcons.fileSystem },
       { name: "System Calls", icon: TechIcons.osKernel },
-      { name: "IPC & Pipes", icon: TechIcons.ipc },
-      { name: "TCP/IP & Sockets", icon: TechIcons.networking },
-      { name: "Deadlock Prevention", icon: TechIcons.syncLocks }
-    ]
-  },
-  {
-    num: "04",
-    category: "Frontend",
-    skills: [
-      { name: "Next.js", icon: TechIcons.nextjs },
-      { name: "React", icon: TechIcons.react },
-      { name: "Tailwind CSS", icon: TechIcons.tailwind },
-      { name: "shadcn/ui", icon: TechIcons.shadcn },
-      { name: "TanStack", icon: TechIcons.tanstack },
-      { name: "Vite", icon: TechIcons.vite },
-      { name: "Framer Motion", icon: TechIcons.framer }
-    ]
-  },
-  {
-    num: "05",
-    category: "Backend",
-    skills: [
-      { name: "TRPC", icon: TechIcons.trpc },
-      { name: "Prisma", icon: TechIcons.prisma },
-      { name: "better-auth", icon: TechIcons.betterAuth },
-      { name: "Node.js", icon: TechIcons.nodejs },
-      { name: "FastAPI", icon: TechIcons.fastapi },
-      { name: "Express.js", icon: TechIcons.express },
-      { name: "REST APIs", icon: TechIcons.rest },
-      { name: "GraphQL", icon: TechIcons.graphql },
-      { name: "WebSockets", icon: TechIcons.websockets }
-    ]
-  },
-  {
-    num: "06",
-    category: "Workflow & AI",
-    skills: [
-      { name: "Cursor", icon: TechIcons.cursor },
-      { name: "AI SDK", icon: TechIcons.aisdk },
-      { name: "Claude", icon: TechIcons.claude },
-      { name: "PyTorch", icon: TechIcons.pytorch },
-      { name: "Hugging Face", icon: TechIcons.huggingface },
-      { name: "LangChain", icon: TechIcons.langchain },
-      { name: "RAG & Vector DBs", icon: TechIcons.rag },
-      { name: "AI Agents", icon: TechIcons.agents },
-      { name: "MCP", icon: TechIcons.mcp }
-    ]
-  },
-  {
-    num: "07",
-    category: "Testing",
-    skills: [
-      { name: "Pytest", icon: TechIcons.pytest },
-      { name: "Vitest", icon: TechIcons.vitest },
-      { name: "Playwright", icon: TechIcons.playwright },
-      { name: "TDD", icon: TechIcons.tdd }
-    ]
-  },
-  {
-    num: "08",
-    category: "Machine Learning & Data",
-    skills: [
-      { name: "Pandas", icon: TechIcons.pandas },
-      { name: "NumPy", icon: TechIcons.numpy },
-      { name: "Scikit-learn", icon: TechIcons.scikit },
-      { name: "XGBoost", icon: TechIcons.xgboost }
-    ]
-  },
-  {
-    num: "09",
-    category: "Cloud & DevOps",
-    skills: [
-      { name: "PostgreSQL", icon: TechIcons.postgresql },
-      { name: "Redis", icon: TechIcons.redis },
-      { name: "MongoDB", icon: TechIcons.mongodb },
-      { name: "MySQL & SQLite", icon: TechIcons.mysql },
-      { name: "AWS", icon: TechIcons.aws },
-      { name: "GCP", icon: TechIcons.gcp },
-      { name: "Docker", icon: TechIcons.docker },
-      { name: "Kubernetes", icon: TechIcons.kubernetes },
-      { name: "Linux", icon: TechIcons.linux },
-      { name: "Git & GitHub", icon: TechIcons.git }
+      { name: "Mutex & Semaphores", icon: TechIcons.syncLocks },
+      { name: "IPC & Pipes", icon: TechIcons.ipc }
     ]
   },
   {
@@ -662,7 +677,7 @@ export const RESUME_STACK: SkillCategory[] = [
   }
 ];
 
-const RESUME_DRIVE_URL = "https://drive.google.com/file/d/1TsNSjszZHkBGP8y2DfKCPLC5ND_M30wg/view?usp=sharing";
+const RESUME_DRIVE_URL = "https://drive.google.com/file/d/1m2IBvCQjYwSPHgIXDBgUjanuhjELBt2R/view?usp=sharing";
 
 export default function AkoderSkills() {
   // Initially only '01' (Language) is open on mount/refresh

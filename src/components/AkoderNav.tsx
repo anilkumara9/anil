@@ -6,7 +6,7 @@ interface AkoderNavProps {
   activeSection?: string;
 }
 
-const RESUME_URL = "https://drive.google.com/file/d/1TsNSjszZHkBGP8y2DfKCPLC5ND_M30wg/view?usp=sharing";
+const RESUME_URL = "https://drive.google.com/file/d/1m2IBvCQjYwSPHgIXDBgUjanuhjELBt2R/view?usp=sharing";
 
 /* 1. Sticker Style Tilted Keycap with Letter 'A' */
 function KeycapStickerIcon() {
